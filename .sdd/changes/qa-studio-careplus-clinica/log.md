@@ -11,3 +11,7 @@ Timestamp (ISO 8601 UTC) | Phase | Kind | Note
 | 2026-12-08T19:35:00Z | design | skill | SKILL_LOAD: tdd-and-debugging.md |
 | 2026-12-08T19:35:50Z | design | review | GOLDFISH: mode=design verdict=PASS p0=0 p1=0 p2=0 |
 | 2026-12-08T19:36:15Z | design | gate | GATE=design status=drafted tasks=8 waves=3 |
+| 2026-12-08T19:39:31Z | build | gate | GATE=design decision=approved next_phase=build |
+| 2026-12-08T19:39:55Z | build | skill | SKILL_LOAD: tdd-and-debugging.md |
+| 2026-12-08T19:51:30Z | build | task | TASK=T1 status=done ac=AC1 |
+| 2026-12-08T19:52:00Z | build | wave | WAVE=1 status=verified |

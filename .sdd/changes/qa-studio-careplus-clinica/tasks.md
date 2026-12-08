@@ -44,7 +44,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
 
 ### Wave 1 - Infraestrutura Base V2_QAStudioCP
 
--   [ ] **T1: Criar infraestrutura base compatível com `V2_QAStudioCP` e Smoke Test**
+-   [x] **T1: Criar infraestrutura base compatível com `V2_QAStudioCP` e Smoke Test**
 
     -   **Depends on:** `none`
     -   **AC:** `AC1`

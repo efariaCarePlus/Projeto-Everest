@@ -1,6 +1,17 @@
 # .sdd/changes/qa-studio-careplus-clinica/reports/build-decisions.yaml
 schema_version: "1.0"
 change_id: "qa-studio-careplus-clinica"
-updated_at: "2026-12-08T19:19:15Z"
+updated_at: "2026-12-08T19:52:00Z"
 
-tasks: {}
+tasks:
+  T1:
+    status: "PASS"
+    red_fail: "TS_UI_InfraestruturaBaseTest.TF_01_ValidarCarregamentoPortalENavegacaoSeisAbas falhou com NotImplementedException em NavegacaoPortalHelper.AbrirPortalInicialAsync"
+    green_pass: "dotnet test -e HEADLESS=true --filter TS_UI_InfraestruturaBaseTest -> Aprovado: 1, Falha: 0 (1 s)"
+    decisions:
+      - symbol: "SetUpTearDown.LaunchBrowserWithFallbackAsync & Dialog handler"
+        why: "Mantém paridade total com V2_QAStudioCP tentando msedge -> chrome -> chromium padrão e aceita automaticamente diálogos confirm() nativos usados na exclusão de médicos."
+        why_not: "Fixar exclusivamente msedge sem fallback quebraria em ambientes CI sem Edge instalado; ignorar Page.Dialog cancelaria window.confirm() em excluirMedico."
+        refs:
+          - ".sdd/sources/standards/v2-qastudiocp-padrao.md"
+          - ".sdd/sources/domain/careplus-clinica-app.md"

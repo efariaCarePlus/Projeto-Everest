@@ -1,0 +1,7 @@
+bin/
+obj/
+TestResults/
+TestReport/
+ArquivoUpLoads/
+.vs/
+.env
