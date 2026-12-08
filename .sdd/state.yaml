@@ -1,0 +1,36 @@
+# .sdd/state.yaml - Global Agentic SDD State & Horizontal Repository Configuration
+schema_version: "1.0"
+sdd_version: "4.0.0"
+initialized_at: "2026-12-08T12:50:44Z"
+updated_at: "2026-12-08T12:50:44Z"
+
+active_change: ""
+last_closed_change: ""
+context_status: "ready"
+context_gaps: 0
+last_context_sync: "2026-12-08T12:50:44Z"
+
+project:
+  name: "Projeto Everest"
+  base_branch: "main"
+  branch_prefix: "sdd/"
+  merge_strategy: "local"
+  raw_inputs_dir: "raw_inputs"
+  docs_dir: "docs"
+  docs_language: "pt"
+  code_language: "en"
+
+commands:
+  build: "dotnet build careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln"
+  test: "dotnet test careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln"
+  lint: "dotnet format careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln --verify-no-changes"
+
+knowledge_catalog:
+  enabled: false
+  project_id: ""
+  location: "global"
+  entry_groups: []
+
+subagents:
+  mode: "fast"
+  default_model: "flash"

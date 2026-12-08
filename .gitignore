@@ -1,0 +1,3 @@
+# Agentic SDD — Raw inputs & local runtime state
+raw_inputs/
+.agents/hooks/verify.local.sh
