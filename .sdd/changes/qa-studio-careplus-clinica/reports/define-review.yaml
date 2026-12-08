@@ -1,0 +1,37 @@
+# .sdd/changes/qa-studio-careplus-clinica/reports/define-review.yaml
+schema_version: "1.0"
+change_id: "qa-studio-careplus-clinica"
+phase: "define"
+reviewed_at: "2026-12-08T19:28:30Z"
+verdict: "PASS"
+
+counts:
+  p0: 0
+  p1: 0
+  p2: 0
+
+scope_audit:
+  mode: "Document-Backed"
+  tiers:
+    consumer_interface: "COVERED"
+    core_domain_logic: "COVERED"
+    data_storage_persistence: "COVERED"
+    external_integrations: "COVERED"
+    infrastructure_packaging: "COVERED"
+    security_compliance: "COVERED"
+    observability_health: "COVERED"
+    testing_quality: "COVERED"
+
+intent_governance:
+  deterministic_gwt_acs: true
+  all_in_scope_covered_by_ac: true
+  kc_standards_declared: true
+  companion_skills_declared: true
+  out_of_scope_hardened: true
+  open_questions_within_limit: true
+
+findings:
+  - severity: "RESOLVED_P0"
+    summary: "Adicionado Scr/Data/MassaDadosClinica.cs explicitamente ao escopo e ao AC1 para 100% de paridade estrutural com V2_QAStudioCP."
+  - severity: "RESOLVED_P1"
+    summary: "Incluidos xunit.runner.visualstudio, coverlet.collector e estrategia de provisionamento/fallback de navegador (msedge/chrome/playwright install) no escopo, AC1 e AC8."

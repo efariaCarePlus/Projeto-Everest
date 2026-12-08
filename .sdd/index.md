@@ -27,8 +27,8 @@ bytes).
 
 # Source Twins & Provenance
 
-*   *(No Source Twins ingested yet; run `/agentic-sdd context` to synthesize
-    `raw_inputs/` and `docs/` via `sdd-context-builder`.)*
+*   [Padrao Corporativo V2_QAStudioCP](sources/standards/v2-qastudiocp-padrao.md) - [01 | unverified] Synthesized OKF v0.2 Source Twin for Padrao Corporativo V2_QAStudioCP.
+*   [Aplicacao CarePlus Clinica](sources/domain/careplus-clinica-app.md) - [02 | unverified] Synthesized OKF v0.2 Source Twin for Aplicacao CarePlus Clinica.
 
 # Legacy Migration & Parity Inventory
 

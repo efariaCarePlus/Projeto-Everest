@@ -2,13 +2,13 @@
 schema_version: "1.0"
 sdd_version: "4.0.0"
 initialized_at: "2026-12-08T12:50:44Z"
-updated_at: "2026-12-08T12:50:44Z"
+updated_at: "2026-12-08T19:21:20Z"
 
-active_change: ""
+active_change: "qa-studio-careplus-clinica"
 last_closed_change: ""
 context_status: "ready"
 context_gaps: 0
-last_context_sync: "2026-12-08T12:50:44Z"
+last_context_sync: "2026-12-08T19:21:20Z"
 
 project:
   name: "Projeto Everest"

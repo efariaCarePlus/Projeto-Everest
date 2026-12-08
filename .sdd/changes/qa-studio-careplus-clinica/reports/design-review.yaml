@@ -1,0 +1,21 @@
+# .sdd/changes/qa-studio-careplus-clinica/reports/design-review.yaml
+schema_version: "1.0"
+change_id: "qa-studio-careplus-clinica"
+phase: "design"
+reviewed_at: "2026-12-08T19:19:15Z"
+verdict: "SKIPPED"
+
+counts:
+  p0: 0
+  p1: 0
+  p2: 0
+
+dag_and_governance_checklist:
+  all_acs_mapped_to_design_and_tasks: false
+  valid_acyclic_dag_with_depends_on: false
+  disjoint_files_per_parallel_wave: false
+  scoped_verify_per_node_and_wave_barrier: false
+  kc_waf_and_skills_enforced: false
+  zero_mock_fallbacks_in_prod_designs: false
+
+findings: []

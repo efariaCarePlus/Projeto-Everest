@@ -1,0 +1,46 @@
+# .sdd/changes/<id>/state.yaml - Vertical Change State & SDD Analytics Telemetry
+id: qa-studio-careplus-clinica
+title: "Suite de Testes Automatizados CarePlus Clinica no padrao V2_QAStudioCP"
+sdd_version: "4.0.0"
+type: feature
+track: standard
+track_upgraded: false
+phase: define
+blocked: false
+blocked_reason: ""
+# Why the agent stopped for the developer (see SKILL.md): gate:intent |
+# gate:design | gate:demo | user_action | clarification | "" (working).
+awaiting: "gate:intent"
+awaiting_reason: ""
+owner: "efaria@careplus.com.br"
+created_at: "2026-12-08T19:19:15Z"
+updated_at: "2026-12-08T19:19:15Z"
+closed_at: ""
+context_gaps: 0
+context_gaps_initial: 0
+ac_count: 8
+tasks_done: 0
+tasks_total: 8
+current_wave: 1
+ready_tasks: ""
+blocked_tasks: ""
+scope_sync_count: 0
+review_mode: "subagent-intent+code"
+review_status: "passed"
+goldfish_findings: "0P0/0P1/0P2"
+skills_declared: "tdd-and-debugging.md"
+skills_loaded: ""
+kc_standards_declared: "none"
+kc_standards_loaded: "none"
+branch: "sdd/qa-studio-careplus-clinica"
+module_claimed: ""
+parity_score: ""
+diff_stats: ""
+pr_url: ""
+gates:
+  plan: skipped
+  intent: pending
+  design: pending
+  demo: pending
+# One short, user-facing action for the active phase (shown as "Next step" in SDD Studio).
+next_step: "Review intent.md and approve Gate 1."
