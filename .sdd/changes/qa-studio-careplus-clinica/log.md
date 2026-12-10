@@ -15,3 +15,8 @@ Timestamp (ISO 8601 UTC) | Phase | Kind | Note
 | 2026-12-08T19:39:55Z | build | skill | SKILL_LOAD: tdd-and-debugging.md |
 | 2026-12-08T19:51:30Z | build | task | TASK=T1 status=done ac=AC1 |
 | 2026-12-08T19:52:00Z | build | wave | WAVE=1 status=verified |
+| 2026-12-10T12:47:00Z | build | sync | [SCOPE_SYNC] SYNC-1: AC8/T8 verification scoped to TesteCarePlus_Clinica.sln (20 E2E tests) keeping CarePlus.Clinica.sln untouched |
+| 2026-12-10T12:47:15Z | build | task | TASK=T2,T3,T4,T5,T6,T7 status=done ac=AC2..AC7 |
+| 2026-12-10T12:47:20Z | build | wave | WAVE=2 status=verified |
+| 2026-12-10T12:47:30Z | build | task | TASK=T8 status=done ac=AC8 |
+| 2026-12-10T12:47:40Z | build | wave | WAVE=3 status=verified |

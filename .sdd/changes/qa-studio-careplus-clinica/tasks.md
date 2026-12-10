@@ -38,7 +38,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
 :--- | :------------------- | :-------------------------------- | :------------------------
 **Wave 1 (Foundation)** | `T1` | `none` | `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_InfraestruturaBaseTest"`
 **Wave 2 (Parallel Suites)** | `T2`, `T3`, `T4`, `T5`, `T6`, `T7` | `T1` | `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"`
-**Wave 3 (Regression & Docs)** | `T8` | `T2`, `T3`, `T4`, `T5`, `T6`, `T7` | `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"` e `dotnet test careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln`
+**Wave 3 (Regression & Docs)** | `T8` | `T2`, `T3`, `T4`, `T5`, `T6`, `T7` | `dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"`
 
 ## 2. Task Nodes
 
@@ -59,7 +59,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
 
 ### Wave 2 - Page Objects e Suítes Funcionais por Módulo
 
--   [ ] **T2: Implementar `AtendimentosPage` e `TS_UI_AtendimentosTest` (Aba 1)**
+-   [x] **T2: Implementar `AtendimentosPage` e `TS_UI_AtendimentosTest` (Aba 1)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC2`
@@ -72,7 +72,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **REFACTOR:** Padronizar nomes `Select*`, `Input*`, `Button*`, `Element*` conforme convenção `V2_QAStudioCP`.
     -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_AtendimentosTest"`
 
--   [ ] **T3: Implementar `PacientesPage` e `TS_UI_PacientesTest` (Aba 2)**
+-   [x] **T3: Implementar `PacientesPage` e `TS_UI_PacientesTest` (Aba 2)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC3`
@@ -85,7 +85,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **REFACTOR:** Garantir limpeza do paciente criado ao final do teste para não poluir massa compartilhada.
     -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_PacientesTest"`
 
--   [ ] **T4: Implementar `MedicosPage` e `TS_UI_MedicosTest` (Aba 3)**
+-   [x] **T4: Implementar `MedicosPage` e `TS_UI_MedicosTest` (Aba 3)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC4`
@@ -98,7 +98,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **REFACTOR:** Isolar seletores de linha por CRM/CPF único gerado via `MassaDadosClinica`.
     -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_MedicosTest"`
 
--   [ ] **T5: Implementar `ProcedimentosPage` e `TS_UI_ProcedimentosTest` (Aba 4)**
+-   [x] **T5: Implementar `ProcedimentosPage` e `TS_UI_ProcedimentosTest` (Aba 4)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC5`
@@ -111,7 +111,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **REFACTOR:** Assegurar uso de código TUSS sintético único por execução.
     -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_ProcedimentosTest"`
 
--   [ ] **T6: Implementar `CommandCenterSdlcPage` e `TS_UI_CommandCenterSdlcTest` (Aba 5)**
+-   [x] **T6: Implementar `CommandCenterSdlcPage` e `TS_UI_CommandCenterSdlcTest` (Aba 5)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC6`
@@ -124,7 +124,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **REFACTOR:** Validar visibilidade determinística de cada painel ao alternar as abas internas do Command Center.
     -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --filter "FullyQualifiedName~TS_UI_CommandCenterSdlcTest"`
 
--   [ ] **T7: Implementar `ContainersAgentesPage` e `TS_UI_ContainersAgentesTest` (Aba 6)**
+-   [x] **T7: Implementar `ContainersAgentesPage` e `TS_UI_ContainersAgentesTest` (Aba 6)**
 
     -   **Depends on:** `T1`
     -   **AC:** `AC7`
@@ -139,7 +139,7 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
 
 ### Wave 3 - Documentação e Execução Regressiva Completa
 
--   [ ] **T8: Documentar suíte `Teste CarePlus_Clinica` e validar execução regressiva completa**
+-   [x] **T8: Documentar suíte `Teste CarePlus_Clinica` e validar execução regressiva completa**
 
     -   **Depends on:** `T2`, `T3`, `T4`, `T5`, `T6`, `T7`
     -   **AC:** `AC8`
@@ -150,4 +150,5 @@ Wave | Parallelizable Nodes | Prerequisite Nodes (`Depends on`) | Wave Barrier V
     -   **RED:** Executar validação da suíte completa verificando presença de documentação de comandos headless/visual e compatibilidade com `V2_QAStudioCP`.
     -   **GREEN:** Criar `README.md` em português detalhando estrutura `V2_QAStudioCP`, variáveis `.env`, execução `HEADLESS=true`/`false`, geração de relatórios HTML e como abrir a pasta diretamente no **QA Studio CP**.
     -   **REFACTOR:** Revisar formatação e links relativos.
-    -   **VERIFY:** `dotnet test "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"` e `dotnet test careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln`
+    -   **VERIFY:** `dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"`
+

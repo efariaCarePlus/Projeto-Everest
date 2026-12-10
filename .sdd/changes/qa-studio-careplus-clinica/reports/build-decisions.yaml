@@ -1,17 +1,90 @@
 # .sdd/changes/qa-studio-careplus-clinica/reports/build-decisions.yaml
 schema_version: "1.0"
 change_id: "qa-studio-careplus-clinica"
-updated_at: "2026-12-08T19:52:00Z"
+updated_at: "2026-12-10T12:48:00Z"
+
+scope_syncs:
+  - id: "SYNC-1"
+    summary: "Escopo do comando de verificacao de AC8/T8 refinado exclusivamente para TesteCarePlus_Clinica.sln porque CarePlus.Clinica.sln esta fora de escopo de modificacao e contem 2 testes RED intencionais do exercicio de workshop."
 
 tasks:
   T1:
     status: "PASS"
-    red_fail: "TS_UI_InfraestruturaBaseTest.TF_01_ValidarCarregamentoPortalENavegacaoSeisAbas falhou com NotImplementedException em NavegacaoPortalHelper.AbrirPortalInicialAsync"
+    red_fail: "TS_UI_InfraestruturaBaseTest.TF_01 falhou com NotImplementedException em NavegacaoPortalHelper.AbrirPortalInicialAsync"
     green_pass: "dotnet test -e HEADLESS=true --filter TS_UI_InfraestruturaBaseTest -> Aprovado: 1, Falha: 0 (1 s)"
     decisions:
       - symbol: "SetUpTearDown.LaunchBrowserWithFallbackAsync & Dialog handler"
-        why: "Mantém paridade total com V2_QAStudioCP tentando msedge -> chrome -> chromium padrão e aceita automaticamente diálogos confirm() nativos usados na exclusão de médicos."
-        why_not: "Fixar exclusivamente msedge sem fallback quebraria em ambientes CI sem Edge instalado; ignorar Page.Dialog cancelaria window.confirm() em excluirMedico."
+        why: "Garante compatibilidade total com V2_QAStudioCP (msedge -> chrome -> chromium) e aceita automaticamente dialogos confirm() nativos."
+        why_not: "Sem handler de dialogo, window.confirm() em excluirMedico cancelaria a exclusao em modo headless."
         refs:
           - ".sdd/sources/standards/v2-qastudiocp-padrao.md"
+  T2:
+    status: "PASS"
+    red_fail: "TS_UI_AtendimentosTest.TF_01 falhou com NotImplementedException em AtendimentosPage"
+    green_pass: "TS_UI_AtendimentosTest (TF_01..TF_04) -> Aprovado: 4, Falha: 0"
+    decisions:
+      - symbol: "AtendimentosPage.ElementAlertaFeedback"
+        why: "Usa seletor estrutural 'section.cp-card form ~ div:not(.sdlc-banner-alert)' resiliente para validar mensagens positivas e negativas sem depender de estilos inline."
+        why_not: "Seletores acoplados a cores CSS quebrariam caso o tema visual mude."
+        refs:
           - ".sdd/sources/domain/careplus-clinica-app.md"
+  T3:
+    status: "PASS"
+    red_fail: "TS_UI_PacientesTest.TF_01 falhou com NotImplementedException em PacientesPage"
+    green_pass: "TS_UI_PacientesTest (TF_01..TF_04) -> Aprovado: 4, Falha: 0"
+    decisions:
+      - symbol: "TS_UI_PacientesTest.TF_03 autocontido"
+        why: "Cria e limpa seu proprio paciente base antes de validar CPF duplicado e Carteirinha duplicada, garantindo idempotencia mesmo apos uso interativo do portal."
+        why_not: "Depender da carteirinha estatica do registro seed #1 geraria acoplamento de estado."
+        refs:
+          - ".sdd/sources/domain/careplus-clinica-app.md"
+  T4:
+    status: "PASS"
+    red_fail: "TS_UI_MedicosTest.TF_01 falhou com NotImplementedException em MedicosPage"
+    green_pass: "TS_UI_MedicosTest (TF_01..TF_04) -> Aprovado: 4, Falha: 0"
+    decisions:
+      - symbol: "MedicosPage.SelectRating & ElementAlertaFeedback"
+        why: "Seleciona opcoes [ngValue] pelo label visivel de estrelas no Playwright e valida mensagens de cadastro, edicao, exclusao, CPF invalido, CPF duplicado e CRM duplicado."
+        why_not: "Valores internos '1: 4' gerados pelo Angular FormsModule em [ngValue] sao frageis para hardcode."
+        refs:
+          - ".sdd/sources/domain/careplus-clinica-app.md"
+  T5:
+    status: "PASS"
+    red_fail: "TS_UI_ProcedimentosTest.TF_01 falhou com NotImplementedException em ProcedimentosPage"
+    green_pass: "TS_UI_ProcedimentosTest (TF_01..TF_02) -> Aprovado: 2, Falha: 0"
+    decisions:
+      - symbol: "TF_02 valor negativo (-50)"
+        why: "Testa valor negativo (-50) para acionar a validacao real de dominio na API ('Valor de referência da tabela interna deve ser maior que zero.')."
+        why_not: "Informar 0 no frontend acionaria o fallback JS '|| 180' antes da chamada REST."
+        refs:
+          - ".sdd/sources/domain/careplus-clinica-app.md"
+  T6:
+    status: "PASS"
+    red_fail: "TS_UI_CommandCenterSdlcTest.TF_01 falhou com NotImplementedException em CommandCenterSdlcPage"
+    green_pass: "TS_UI_CommandCenterSdlcTest (TF_01..TF_03) -> Aprovado: 3, Falha: 0"
+    decisions:
+      - symbol: "CommandCenterSdlcPage.ButtonReiniciarSimulacaoHil & ElementBannerFeedbackGovernanca"
+        why: "Valida tanto a simulacao interativa HIL em SDLC_DEMO_MODE quanto as mensagens negativas de bloqueio ao propor Source Twin ou Script sem identificador."
+        why_not: "Botoes de availableFlows so aparecem quando ha fluxos remotos do cluster real."
+        refs:
+          - ".sdd/sources/domain/careplus-clinica-app.md"
+  T7:
+    status: "PASS"
+    red_fail: "TS_UI_ContainersAgentesTest.TF_01 falhou com NotImplementedException em ContainersAgentesPage"
+    green_pass: "TS_UI_ContainersAgentesTest (TF_01..TF_02) -> Aprovado: 2, Falha: 0"
+    decisions:
+      - symbol: "ContainersAgentesPage.ButtonCardAgenteEtapa5A & Etapa6"
+        why: "Comprova a renderizacao dos 7 cards gVisor e a troca dinamica do inspetor de logs kubectl e manifesto YAML."
+        why_not: "Validar apenas a carga estatica nao testaria a vinculacao reativa de selecao do pod."
+        refs:
+          - ".sdd/sources/domain/careplus-clinica-app.md"
+  T8:
+    status: "PASS"
+    red_fail: "Ausencia inicial de README operacional na pasta Teste CarePlus_Clinica"
+    green_pass: "dotnet test -e HEADLESS=true TesteCarePlus_Clinica.sln -> Aprovado: 20, Falha: 0 (7 s)"
+    decisions:
+      - symbol: "Teste CarePlus_Clinica/README.md"
+        why: "Documenta estrutura V2_QAStudioCP, cobertura de testes positivos/negativos/mensagens, execucao headless vs visual e abertura direta no QA Studio CP."
+        why_not: "Sem guia dedicado, analistas nao saberiam alternar entre modo rapido CI e modo visual com relatorio HTML."
+        refs:
+          - ".sdd/sources/standards/v2-qastudiocp-padrao.md"

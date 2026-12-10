@@ -136,7 +136,7 @@ AC | Target File(s) | Automated Test
 `AC5` | `Scr/Pages/ProcedimentosPage.cs`, `Tests/Procedimentos/TS_UI_ProcedimentosTest.cs` | `TS_UI_ProcedimentosTest.TF_01..TF_02`
 `AC6` | `Scr/Pages/CommandCenterSdlcPage.cs`, `Tests/CommandCenterSdlc/TS_UI_CommandCenterSdlcTest.cs` | `TS_UI_CommandCenterSdlcTest.TF_01..TF_02`
 `AC7` | `Scr/Pages/ContainersAgentesPage.cs`, `Tests/ContainersAgentes/TS_UI_ContainersAgentesTest.cs` | `TS_UI_ContainersAgentesTest.TF_01..TF_02`
-`AC8` | `careplus-workshop-lab-main/Teste CarePlus_Clinica/README.md`, `TesteCarePlus_Clinica.sln` | Execução completa `dotnet test` (`TesteCarePlus_Clinica.sln` + `CarePlus.Clinica.sln`)
+`AC8` | `careplus-workshop-lab-main/Teste CarePlus_Clinica/README.md`, `TesteCarePlus_Clinica.sln` | Execução completa `dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"` (20 testes `TF_*` aprovados)
 
 <!-- disableFinding(LINK_RELATIVE_G3DOC) -->
 
@@ -144,3 +144,4 @@ AC | Target File(s) | Automated Test
 
 [^src-01]: [`Padrao Corporativo V2_QAStudioCP`](../../sources/standards/v2-qastudiocp-padrao.md)
 [^src-02]: [`Aplicacao CarePlus Clinica`](../../sources/domain/careplus-clinica-app.md)
+

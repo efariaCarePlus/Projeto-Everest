@@ -19,12 +19,12 @@ closed_at: ""
 context_gaps: 0
 context_gaps_initial: 0
 ac_count: 8
-tasks_done: 1
+tasks_done: 8
 tasks_total: 8
-current_wave: 2
-ready_tasks: "T2,T3,T4,T5,T6,T7"
-blocked_tasks: "T8"
-scope_sync_count: 0
+current_wave: 3
+ready_tasks: ""
+blocked_tasks: ""
+scope_sync_count: 1
 review_mode: "subagent-intent+code"
 review_status: "passed"
 goldfish_findings: "0P0/0P1/0P2"
@@ -44,3 +44,4 @@ gates:
   demo: pending
 # One short, user-facing action for the active phase (shown as "Next step" in SDD Studio).
 next_step: "Executing Wave 2 (T2-T7): Page Objects and positive/negative suites for all 6 tabs."
+
