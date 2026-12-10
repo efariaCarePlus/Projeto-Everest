@@ -5,12 +5,12 @@ sdd_version: "4.0.0"
 type: feature
 track: standard
 track_upgraded: false
-phase: build
+phase: close
 blocked: false
 blocked_reason: ""
 # Why the agent stopped for the developer (see SKILL.md): gate:intent |
 # gate:design | gate:demo | user_action | clarification | "" (working).
-awaiting: ""
+awaiting: "gate:demo"
 awaiting_reason: ""
 owner: "efaria@careplus.com.br"
 created_at: "2026-12-08T19:19:15Z"
@@ -27,7 +27,7 @@ blocked_tasks: ""
 scope_sync_count: 1
 review_mode: "subagent-intent+code"
 review_status: "passed"
-goldfish_findings: "0P0/0P1/0P2"
+goldfish_findings: "0P0/0P1/1P2"
 skills_declared: "tdd-and-debugging.md"
 skills_loaded: "tdd-and-debugging.md"
 kc_standards_declared: "none"
@@ -35,7 +35,7 @@ kc_standards_loaded: "none"
 branch: "sdd/qa-studio-careplus-clinica"
 module_claimed: ""
 parity_score: ""
-diff_stats: ""
+diff_stats: "40 files changed, 2876 insertions(+), 5 deletions(-)"
 pr_url: ""
 gates:
   plan: skipped
@@ -43,5 +43,6 @@ gates:
   design: "approved 2026-12-08"
   demo: pending
 # One short, user-facing action for the active phase (shown as "Next step" in SDD Studio).
-next_step: "Executing Wave 2 (T2-T7): Page Objects and positive/negative suites for all 6 tabs."
+next_step: "Review close summary and approve Gate 3."
+
 

@@ -21,9 +21,9 @@ project:
   code_language: "en"
 
 commands:
-  build: "dotnet build careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln"
-  test: "dotnet test careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln"
-  lint: "dotnet format careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln --verify-no-changes"
+  build: 'dotnet build "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"'
+  test: 'dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"'
+  lint: 'dotnet format "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --verify-no-changes'
 
 knowledge_catalog:
   enabled: false
@@ -34,3 +34,4 @@ knowledge_catalog:
 subagents:
   mode: "fast"
   default_model: "flash"
+

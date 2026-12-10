@@ -18,8 +18,7 @@ bytes).
 
 # Active Capability Specifications
 
-*   *(No active capability specs promoted yet; scaffold via `sdd.cmd spec` at
-    Phase 4 Close.)*
+*   [Capability: Suite Automatizada CarePlus Clinica (Padrao V2_QAStudioCP)](specs/qa-studio-careplus-clinica.md) - Normative behavior and requirements for `qa-studio-careplus-clinica`.
 
 # Architecture Decision Records
 

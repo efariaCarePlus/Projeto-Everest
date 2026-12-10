@@ -45,6 +45,7 @@ File Path | Action | Responsibility
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.csproj` | `create` | Projeto `.NET 8` com `Microsoft.Playwright`, `xunit`, `xunit.runner.visualstudio`, `xRetry`, `coverlet.collector` |
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/.env` | `create` | Variáveis locais (`BASE_URL=http://localhost:5000`, `PROJECT_LANGUAGE=pt-BR`) |
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/.env.template` | `create` | Template versionável de variáveis de ambiente |
+`careplus-workshop-lab-main/Teste CarePlus_Clinica/.gitignore` | `create` | Ignora `bin/`, `obj/`, `TestReport/`, `ArquivoUpLoads/` e `.env` local |
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/Scr/Config/ConfigLoader.cs` | `create` | Resolução de `BaseURL` e credenciais via ambiente / `.env` (`namespace CarePlusClinica.Core`) |
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/Scr/Core/Fixture.cs` | `create` | Definição de `[CollectionDefinition("PlaywrightCollection", DisableParallelization = true)]` |
 `careplus-workshop-lab-main/Teste CarePlus_Clinica/Scr/Core/SetupTearDown.cs` | `create` | `IAsyncLifetime` do Playwright com fallback `msedge -> chrome -> chromium`, viewport, timeouts e vídeo |

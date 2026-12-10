@@ -2,11 +2,10 @@
 
 ## 1. Build, Test & Lint Commands
 
--   **Build:** `dotnet build careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln`
--   **Test:** `dotnet test careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln`
--   **Lint:** `dotnet format careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/CarePlus.Clinica.sln --verify-no-changes`
--   Commands must be portable (no machine-specific absolute paths); if a tool
-    must be on `PATH`, state the requirement (e.g. `Terraform >= 1.9`).
+-   **Build:** `dotnet build "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"`
+-   **Test:** `dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"`
+-   **Lint:** `dotnet format "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" --verify-no-changes`
+-   Commands must be portable (no machine-specific absolute paths); requires `.NET 8 SDK` (`dotnet`) on `PATH` and `CarePlus.Clinica` running on `http://localhost:5000` (`SDLC_DEMO_MODE=true`).
 -   **Documentation & Code Language:**
     `Docs in Portuguese, code identifiers in English`
 
@@ -14,27 +13,32 @@
 
 ## Repository Map
 
-Path             | Purpose
-:--------------- | :----------------------------------------------------
-`<dir-or-file>/` | `<what lives here, one line>`
-`.sdd/`          | Spec-Driven Development bundle (specs, ADRs, changes)
+Path | Purpose
+:--- | :------
+`careplus-workshop-lab-main/Teste CarePlus_Clinica/` | Suíte corporativa E2E Playwright C# + xUnit no padrão `V2_QAStudioCP`
+`careplus-workshop-lab-main/Teste CarePlus_Clinica/Scr/` | Core (`Fixture`, `SetupTearDown`, `TestReporting`), `ConfigLoader`, `ActionsHelper`, `MassaDadosClinica` e Page Objects estáticos (`Pages/*Page.cs`)
+`careplus-workshop-lab-main/Teste CarePlus_Clinica/Tests/` | Suítes funcionais `TS_UI_*Test.cs` (positivos, negativos e validações de mensagens das 6 abas)
+`careplus-workshop-lab-main/careplus-workshop-lab-main/careplus-clinica-app/` | Aplicação alvo CarePlus Clínica (Angular 18 + ASP.NET Core 8 Web API)
+`.sdd/` | Spec-Driven Development bundle (`OKF v0.2`: specs, Source Twins, changes)
 
 <!-- sdd:repo-map:end -->
 <!-- sdd:architecture:start (managed by /agentic-sdd close) -->
 
 ## Architecture at a Glance
 
--   `<runtime / platform / key services in 3-6 bullets>`
+-   **Suíte de Automação (`Teste CarePlus_Clinica`):** `.NET 8`, `Microsoft.Playwright` (`1.59.0`), `xUnit` + `xRetry`, coleção serializada `PlaywrightCollection` (`DisableParallelization = true`) com fallback `msedge -> chrome -> chromium`.
+-   **Padrão `V2_QAStudioCP`:** Page Objects estáticos em `Scr/Pages/*Page.cs` expondo exclusivamente `ILocator` sob `// Locators`, combinados a `ActionsHelper`, `VarGlobalHelper`, `MassaDadosClinica` e relatórios HTML paginados em `TestReporting`.
+-   **Aplicação Alvo (`CarePlus.Clinica`):** Portal Angular 18 + API .NET 8 servidos localmente em `http://localhost:5000` (`CLINICA_REPOSITORY=memory`, `SDLC_DEMO_MODE=true`).
 -   Details, diagrams and data flows:
     [`.sdd/architecture.md`](.sdd/architecture.md) · capability specs:
-    `.sdd/specs/`. <!-- sdd:architecture:end -->
+    [`.sdd/specs/qa-studio-careplus-clinica.md`](.sdd/specs/qa-studio-careplus-clinica.md). <!-- sdd:architecture:end -->
 
 <!-- sdd:invariants:start (managed by /agentic-sdd close) -->
 
 ## Project Invariants
 
--   `<rules introduced by closed changes that the next change must respect,
-    citing the ADR/spec>` <!-- sdd:invariants:end -->
+-   Toda nova página ou suíte em `careplus-workshop-lab-main/Teste CarePlus_Clinica/` deve preservar 100% da estrutura canônica do `V2_QAStudioCP` (`Scr/Pages/<Modulo>Page.cs` estático com `// Locators` e `Tests/<Modulo>/TS_UI_<Modulo>Test.cs` com métodos `TF_XX_*`, `[Trait("TestCaseId", ...)]` e `[RetryFact]`) para manter abertura nativa no **QA Studio CP** (`.sdd/specs/qa-studio-careplus-clinica.md`).
+-   Cenários de unicidade (CPF, Carteirinha, CRM, TUSS) devem gerar massas sintéticas únicas via `MassaDadosClinica` e limpar registros temporários ao final do teste para garantir idempotência (`.sdd/specs/qa-studio-careplus-clinica.md`). <!-- sdd:invariants:end -->
 
 ## 2. Git & Environments
 

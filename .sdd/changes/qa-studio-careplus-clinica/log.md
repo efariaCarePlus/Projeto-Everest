@@ -20,3 +20,8 @@ Timestamp (ISO 8601 UTC) | Phase | Kind | Note
 | 2026-12-10T12:47:20Z | build | wave | WAVE=2 status=verified |
 | 2026-12-10T12:47:30Z | build | task | TASK=T8 status=done ac=AC8 |
 | 2026-12-10T12:47:40Z | build | wave | WAVE=3 status=verified |
+| 2026-12-10T12:49:10Z | close | verify | cmd="dotnet test -e HEADLESS=true careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln" exit=0 (20 passed, 0 failed) |
+| 2026-12-10T12:49:15Z | close | verify | cmd="dotnet format careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln --verify-no-changes" exit=0 |
+| 2026-12-10T12:49:20Z | close | docs | DOCS=agents status=updated sections=repo-map,architecture,invariants,commands |
+| 2026-12-10T13:01:05Z | close | review | GOLDFISH: mode=code verdict=PASS p0=0 p1=0 p2=1 |
+| 2026-12-10T13:01:10Z | close | gate | GATE=demo status=drafted |

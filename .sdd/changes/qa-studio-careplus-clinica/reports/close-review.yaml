@@ -2,22 +2,26 @@
 schema_version: "1.0"
 change_id: "qa-studio-careplus-clinica"
 phase: "close"
-reviewed_at: "2026-12-08T19:19:15Z"
-verdict: "PENDING"
-test_cmd: ""
-test_output_summary: ""
+reviewed_at: "2026-12-10T13:01:00Z"
+verdict: "PASS"
+test_cmd: 'dotnet test -e HEADLESS=true "careplus-workshop-lab-main/Teste CarePlus_Clinica/TesteCarePlus_Clinica.sln"'
+test_output_summary: "Aprovado! - Com falha: 0, Aprovado: 20, Ignorado: 0, Total: 20, Duracao: 6 s; dotnet format --verify-no-changes -> exit=0"
 
 counts:
   p0: 0
   p1: 0
-  p2: 0
+  p2: 1
 
 gates_checklist:
-  gate_1_spec_and_ac_compliance: false
-  gate_2_as_built_sync_with_git_diff: false
-  gate_3_provenance_and_legacy_parity: false
-  gate_4_test_hygiene_and_zero_prod_mocks: false
-  gate_5_kc_standards_and_receipts: false
-  gate_6_waf_reliability_and_skill_receipts: false
+  gate_1_spec_and_ac_compliance: true
+  gate_2_as_built_sync_with_git_diff: true
+  gate_3_provenance_and_legacy_parity: true
+  gate_4_test_hygiene_and_zero_prod_mocks: true
+  gate_5_kc_standards_and_receipts: true
+  gate_6_waf_reliability_and_skill_receipts: true
 
-findings: []
+findings:
+  - severity: "RESOLVED_P1"
+    summary: "Especificacao viva .sdd/specs/qa-studio-careplus-clinica.md adicionada e versionada no commit de fechamento (close) junto com AGENTS.md e .sdd/architecture.md."
+  - severity: "P2"
+    summary: "ActionsHelper.TryCaptureStepScreenshotAsync silencia excecoes de I/O na captura opcional de screenshots em modo visual (comportamento padrao herdado do gerador V2_QAStudioCP)."
